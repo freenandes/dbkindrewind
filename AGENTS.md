@@ -24,11 +24,11 @@ Known issue: identifiers are put into SQL with `format!` and aren't escaped. Val
 
 ## Verify before committing
 
-There are no automated tests and no CI yet. Run all of these:
+There are no automated tests yet. CI (`.github/workflows/ci.yml`) runs these on every PR and push to main; run them locally first:
 
 ```zsh
 npm run build                                   # tsc type-check + vite build
-cd src-tauri && cargo fmt --check && cargo clippy --all-targets && cargo test
+cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
 To check the UI without Postgres, run `npm run dev` and open http://localhost:1420 (mock mode). To check the real backend, run `npm run tauri dev` with a local Postgres running.
