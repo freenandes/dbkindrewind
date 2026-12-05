@@ -11,7 +11,7 @@ When a migration goes sideways or a test run trashes your seed data, you shouldn
 
 ### Demo
 
-▶️ [Watch the demo video](docs/demo.mp4) (48s)
+![Demo: connecting to a database, saving snapshots, and rewinding](docs/demo.gif)
 
 ## Development
 
