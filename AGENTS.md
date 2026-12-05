@@ -8,7 +8,7 @@ A macOS desktop widget (Tauri v2 + React 19 + Rust) that gives local Postgres da
 - `src/App.css`: global styles. New component styles go in CSS Modules (`*.module.css`). No Tailwind.
 - `src-tauri/src/lib.rs`: the Rust backend. Tauri commands: `connect_db`, `list_snapshots`, `create_snapshot`, `zero_return` (rewind), `delete_snapshot`. (`main.rs` only calls `run()`.)
 - `src-tauri/tauri.conf.json`: window config (352×560, transparent, no decorations, `macOSPrivateApi`).
-- `docs/`: README media (screenshot, demo video).
+- `docs/`: README media (screenshot, demo GIF).
 
 ## How snapshots work
 
