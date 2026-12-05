@@ -10,9 +10,7 @@ fn pg_err(e: tokio_postgres::Error) -> String {
 }
 
 async fn admin_client(connection_string: &str) -> Result<tokio_postgres::Client, String> {
-    let mut config: tokio_postgres::Config = connection_string
-        .parse()
-        .map_err(pg_err)?;
+    let mut config: tokio_postgres::Config = connection_string.parse().map_err(pg_err)?;
     config.dbname("postgres");
     let (client, connection) = config.connect(NoTls).await.map_err(pg_err)?;
     tokio::spawn(async move {
@@ -25,37 +23,25 @@ async fn admin_client(connection_string: &str) -> Result<tokio_postgres::Client,
 
 #[tauri::command]
 async fn connect_db(connection_string: String) -> Result<String, String> {
-    let config: tokio_postgres::Config = connection_string
-        .parse()
-        .map_err(pg_err)?;
-    let db_name = config
-        .get_dbname()
-        .unwrap_or("unknown")
-        .to_string();
+    let config: tokio_postgres::Config = connection_string.parse().map_err(pg_err)?;
+    let db_name = config.get_dbname().unwrap_or("unknown").to_string();
 
-    let (client, connection) =
-        tokio_postgres::connect(&connection_string, NoTls)
-            .await
-            .map_err(pg_err)?;
+    let (client, connection) = tokio_postgres::connect(&connection_string, NoTls)
+        .await
+        .map_err(pg_err)?;
     tokio::spawn(async move {
         if let Err(e) = connection.await {
             eprintln!("connection error: {}", e);
         }
     });
 
-    client
-        .batch_execute("SELECT 1")
-        .await
-        .map_err(pg_err)?;
+    client.batch_execute("SELECT 1").await.map_err(pg_err)?;
 
     Ok(db_name)
 }
 
 #[tauri::command]
-async fn list_snapshots(
-    connection_string: String,
-    db_name: String,
-) -> Result<Vec<String>, String> {
+async fn list_snapshots(connection_string: String, db_name: String) -> Result<Vec<String>, String> {
     let client = admin_client(&connection_string).await?;
     let prefix = format!("{}_snap_", db_name);
     let rows = client
@@ -133,10 +119,7 @@ async fn zero_return(
 }
 
 #[tauri::command]
-async fn delete_snapshot(
-    connection_string: String,
-    snapshot_name: String,
-) -> Result<(), String> {
+async fn delete_snapshot(connection_string: String, snapshot_name: String) -> Result<(), String> {
     let client = admin_client(&connection_string).await?;
 
     client

@@ -126,11 +126,7 @@ body,
   width: 22rem;
   height: 35rem;
   overflow: hidden;
-  background: var(--vcr-bg);
-}
-
-html {
-  overflow: scroll;
+  background: transparent;
 }
 
 body {
@@ -148,7 +144,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--vcr-bg);
+  background: transparent;
   border-radius: 0.1875rem;
 }
 

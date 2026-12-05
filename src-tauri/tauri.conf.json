@@ -13,12 +13,14 @@
     "windows": [
       {
         "title": "db kind rewind",
-        "width": 320,
-        "height": 480,
+        "width": 352,
+        "height": 560,
         "decorations": false,
+        "transparent": true,
         "resizable": false
       }
     ],
+    "macOSPrivateApi": true,
     "security": {
       "csp": null
     }

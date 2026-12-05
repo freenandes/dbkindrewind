@@ -2,6 +2,17 @@
 
 Save states for your local Postgres databases. A native macOS desktop widget built with Tauri v2, React, and Rust.
 
+When a migration goes sideways or a test run trashes your seed data, you shouldn't have to rebuild your database from scratch. db kind rewind is a quick save-state sidekick: snapshot your local database in one click, and rewind to it when things go wrong.
+
+> [!WARNING]
+> This project is a work in progress and isn't ready for production use. Contributions to help get it there are welcome.
+
+![db kind rewind widget next to Postgres.app, showing the demo_shop database with two saved snapshots](docs/screenshot.webp)
+
+### Demo
+
+▶️ [Watch the demo video](docs/demo.mp4) (48s)
+
 ## Development
 
 ### Frontend
@@ -24,10 +35,7 @@ npm run tauri dev
 
 Runs inside Tauri's webview with the full Rust backend. `invoke()` calls hit real Postgres, so you'll need a running instance (e.g. via [Postgres.app](https://postgresapp.com)).
 
-## Work
+## To do
 
-### To do
-
-- Review the error messages
-- Replace logos
-- Clean up unused assets
+- [ ] Test color theme on OS
+- [ ] Add keyboard shortcuts
