@@ -39,3 +39,7 @@ Runs inside Tauri's webview with the full Rust backend. `invoke()` calls hit rea
 
 - [ ] Test color theme on OS
 - [ ] Add keyboard shortcuts
+
+## License
+
+[MIT](LICENSE)
